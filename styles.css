@@ -1,0 +1,239 @@
+:root {
+  --bg-top: #f7efe5;
+  --bg-bottom: #d6e5f2;
+  --card: #fffaf3;
+  --ink: #1e2a39;
+  --subtle: #5f6f85;
+  --accent: #d35400;
+  --accent-2: #2a9d8f;
+  --line: #d2d9e2;
+  --danger: #b3261e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 15%, #ffe6c7 0%, transparent 22%),
+    radial-gradient(circle at 88% 84%, #b7d7f4 0%, transparent 24%),
+    linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+  min-height: 100vh;
+}
+
+.page {
+  width: min(1050px, 92vw);
+  margin: 2rem auto 3rem;
+}
+
+.hero {
+  background: linear-gradient(125deg, #1f3247, #21495f);
+  color: #f8fbff;
+  padding: 1.6rem 1.8rem;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(12, 34, 55, 0.25);
+  animation: fadeDown 450ms ease-out;
+}
+
+.kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.76rem;
+  color: #9fd5db;
+}
+
+.hero h1 {
+  font-family: "Source Serif 4", serif;
+  margin: 0.35rem 0 0.6rem;
+  font-size: clamp(1.6rem, 2.9vw, 2.4rem);
+}
+
+.hero p {
+  margin: 0;
+  line-height: 1.5;
+  color: #d7e8f7;
+}
+
+.survey-card,
+.result-card {
+  margin-top: 1.2rem;
+  background: color-mix(in hsl, var(--card), #ffffff 18%);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.2rem;
+  box-shadow: 0 12px 28px rgba(24, 39, 56, 0.1);
+  animation: rise 500ms ease-out;
+}
+
+.form-section + .form-section {
+  margin-top: 1rem;
+}
+
+.form-section h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.08rem;
+  color: #173a53;
+}
+
+.grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+label {
+  display: grid;
+  gap: 0.38rem;
+  font-size: 0.95rem;
+}
+
+input:not([type="checkbox"]),
+select {
+  appearance: none;
+  font: inherit;
+  padding: 0.62rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid #bfc8d2;
+  background: #ffffff;
+  color: var(--ink);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+input:not([type="checkbox"]):focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.2);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: start;
+  gap: 0.65rem;
+  line-height: 1.35;
+}
+
+.checkbox-row input[type="checkbox"] {
+  appearance: auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  padding: 0;
+  border-radius: 4px;
+  accent-color: var(--accent-2);
+  cursor: pointer;
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+}
+
+.actions {
+  margin-top: 1.2rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font: inherit;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.68rem 1.2rem;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    filter 120ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.btn-primary {
+  background: linear-gradient(110deg, #d35400, #ed7f2b);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #e7edf3;
+  color: #1d3449;
+}
+
+.error {
+  min-height: 1.2rem;
+  margin-top: 0.6rem;
+  color: var(--danger);
+  font-size: 0.92rem;
+}
+
+.result-card h2 {
+  margin-top: 0;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 0.8rem 0;
+}
+
+.result-grid h3 {
+  margin-bottom: 0.3rem;
+}
+
+ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+@media (max-width: 760px) {
+  .page {
+    width: min(100%, 96vw);
+    margin: 0.8rem auto 1.3rem;
+  }
+
+  .hero {
+    padding: 1.1rem;
+  }
+
+  .survey-card,
+  .result-card {
+    padding: 0.95rem;
+  }
+
+  .two-col,
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
